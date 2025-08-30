@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIC Ccoder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="search-section">
+            <div class="search-group">
+                <input type="text" id="query-search" placeholder="Query Search">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="search-group">
+                <input type="text" id="ocr-search" placeholder="OCR Search">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="search-group">
+                <input type="text" id="asr-search" placeholder="ASR Search">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="search-group">
+                <input type="text" id="file-search" placeholder="File Search">
+                <button class="search-btn">Search</button>
+            </div>
+        </div>
+        <div class="slider-section">
+            <input type="range" id="value-slider" min="3" max="5" value="3" step="1">
+            <span id="slider-value">3</span>
+        </div>
+    </header>
+
+    <main class="image-grid">
+        {% for image in images %}
+        <div class="image-container">
+            <img src="{{ url_for('serve_image', filename=image) }}" alt="{{ image }}" loading="lazy">
+            <div class="image-filename">{{ image }}</div>
+            <div class="image-overlay">
+                <div class="overlay-row">
+                    <button class="overlay-btn watch-btn">Watch</button>
+                    <button class="overlay-btn ir-btn">IR</button>
+                </div>
+                <div class="overlay-row">
+                    <button class="overlay-btn submit-btn">Submit</button>
+                    <button class="overlay-btn qa-btn">Submit QA</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </main>
+
+    <footer class="pagination">
+        {% if current_page > 1 %}
+        <a href="?page={{ current_page - 1 }}" class="page-btn prev-btn">Prev Page</a>
+        {% endif %}
+        
+        <span class="page-info">Page {{ current_page }} of {{ total_pages }}</span>
+        
+        {% if current_page < total_pages %}
+        <a href="?page={{ current_page + 1 }}" class="page-btn next-btn">Next Page</a>
+        {% endif %}
+    </footer>
+
+    <!-- Popup QA -->
+    <div id="qa-popup" class="qa-popup">
+        <div class="qa-popup-content">
+            <button class="qa-close-btn">&times;</button>
+            <div class="qa-chat-box">
+                <div class="qa-messages"></div>
+                <div class="qa-input-container">
+                    <input type="number" id="qa-input" placeholder="Nhập số..." min="0">
+                    <small class="qa-hint">Nhấn Enter để đóng hoặc ESC để hủy</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
