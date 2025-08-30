@@ -90,9 +90,3 @@ python app.py
 
 ## 📦 Yêu Cầu Hệ Thống
 Xem file `requirements.txt` để biết danh sách đầy đủ các thư viện cần thiết.
-
-## 🤝 Đóng Góp
-Mọi đóng góp đều được hoan nghênh! Vui lòng gửi pull request.
-
-## 📝 Giấy Phép
-Dự án này được cấp phép theo Giấy phép MIT.
