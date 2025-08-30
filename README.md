@@ -1,7 +1,4 @@
-# 🔍 AIC - Hệ Thống Tìm Kiếm Hình Ảnh & Nội Dung Nâng Cao
-
-## 📋 Tổng Quan Dự Án
-Dự án này là một hệ thống tìm kiếm toàn diện kết hợp tìm kiếm hình ảnh tương tự, OCR (Nhận dạng ký tự quang học), và ASR (Nhận dạng giọng nói tự động) để cung cấp giải pháp tìm kiếm đa phương tiện mạnh mẽ.
+# 🔍 AIC - Ccoder
 
 ## 🚀 Tính Năng Chính
 - 🖼️ **Tìm Kiếm Hình Ảnh Tương Tự**: Tìm kiếm các hình ảnh có nội dung tương tự sử dụng CLIP embeddings
